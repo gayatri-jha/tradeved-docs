@@ -1,8 +1,8 @@
 import mongoose , {Document, Model} from "mongoose";
 
 interface Comment extends Document{
-    UserName : string,
-    Message :string,
+    UserName : string;
+    Message :string;
 }
 
 

@@ -2,6 +2,7 @@ import express from "express"
 import dotenv from "dotenv"
 import ConnectDB from "./Config/ConnectDB";
 import BlogRouter from "./Router/Blog.route"
+import "./Model/Comment.model";
 import cors from "cors"
 
 dotenv.config()
@@ -12,7 +13,6 @@ const app = express();
 app.use(cors({origin:"*"}))
 app.use(express.json());
 app.use("/blogs",BlogRouter);
-
 
 
 

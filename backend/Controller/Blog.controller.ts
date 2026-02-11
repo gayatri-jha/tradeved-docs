@@ -1,7 +1,9 @@
 import BlogModel from "../Model/Blog.model";
 import cloudinary from "../Config/Cloudinary";
+import CommentModel from "../Model/Comment.model"
 import fs from "fs";
 import { Request,Response } from "express";
+
 
 
 const CreateBlog = async(req:Request,res:Response)=>{
@@ -45,7 +47,7 @@ const CreateBlog = async(req:Request,res:Response)=>{
 
 const getAllBlogs = async(req:Request,res:Response)=>{
   try {
-    const Blogs =  await BlogModel.find({});
+    const Blogs =  await BlogModel.find({}).populate("comments");
 
  return res.status(200).json({success:true,message:"All Blog fetched successfully",Blogs});
   } catch (error) {
@@ -56,6 +58,34 @@ const getAllBlogs = async(req:Request,res:Response)=>{
 
 
 
+const getBlogById = async(req:Request,res:Response)=>{
+  try {
+   const {id}=req.params;
+   if(!id){
+    return res.status(400).json({success:false,message:"Invalid Request"});
+   }
+
+      const Blog =  await BlogModel.findById(id).populate("comments");
+
+      if(!Blog){
+        return res.status(400).json({success:false,message:"Invalid Request"});
+      }
+
+      return res.status(200).json({success:true,message:"Blog fetched successfully",Blog});
+
+    
+  } catch (error) {
+    if(error instanceof Error)
+    console.log("something went wrong while get a single blog",error.message);
+  return res.status(500).json({success:true,message:"Internal Server Error"});
+  }
+}
+
+
+
+
+
+
 
 
 
@@ -63,5 +93,6 @@ const getAllBlogs = async(req:Request,res:Response)=>{
 
 export const BlogController = {
   CreateBlog,
-  getAllBlogs
+  getAllBlogs,
+  getBlogById
 }
