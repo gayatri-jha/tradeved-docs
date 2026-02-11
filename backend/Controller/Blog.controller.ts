@@ -40,6 +40,28 @@ const CreateBlog = async(req:Request,res:Response)=>{
   }
 }
 
+
+
+
+const getAllBlogs = async(req:Request,res:Response)=>{
+  try {
+    const Blogs =  await BlogModel.find({});
+
+ return res.status(200).json({success:true,message:"All Blog fetched successfully",Blogs});
+  } catch (error) {
+    if(error instanceof Error)
+    console.log("something went wrong while fetching all the blogs",error.message)
+  }
+}
+
+
+
+
+
+
+
+
 export const BlogController = {
-  CreateBlog
+  CreateBlog,
+  getAllBlogs
 }
