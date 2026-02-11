@@ -3,7 +3,7 @@ import dotenv from "dotenv"
 
 dotenv.config();
 
-const URI = process.env.MONGO_URI
+const URI : string = String(process.env.MONGO_URI)
 
 const ConnectDB = async()=>{
     try {

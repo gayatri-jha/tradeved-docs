@@ -1,12 +1,20 @@
 import express from "express"
 import dotenv from "dotenv"
 import ConnectDB from "./Config/ConnectDB";
+import BlogRouter from "./Router/Blog.route"
+import cors from "cors"
 
 dotenv.config()
 
 const PORT = process.env.PORT || 8080;
 
 const app = express();
+app.use(cors({origin:"*"}))
+app.use(express.json());
+app.use("/blogs",BlogRouter);
+
+
+
 
 ConnectDB().then(()=>{
     console.log("database connected successfully")

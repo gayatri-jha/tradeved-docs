@@ -43,6 +43,6 @@ const PostBlogSchema = new mongoose.Schema<InputBlog>({
 
 },{timestamps:true})
 
- const Blogs :Model<InputBlog> =  mongoose.model<InputBlog>("Blog",PostBlogSchema);
+ const BlogModel:Model<InputBlog> =  mongoose.model<InputBlog>("Blog",PostBlogSchema);
 
- export default Blogs;
+ export default BlogModel;
