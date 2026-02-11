@@ -83,6 +83,38 @@ const getBlogById = async(req:Request,res:Response)=>{
 
 
 
+const getBlogByCategory = async(req:Request,res:Response)=>{
+  try {
+     const {Category} = req.params;
+    
+     if(!Category){
+      return res.status(400).json({success:false,message:"Invalid Request"});
+     }
+
+      const Blogs = await BlogModel.find({Category:Category}).select("-comments");
+
+     return res.status(200).json({success:true,message:"Blogs based on category are fetched successfully",Blogs});
+
+  } catch (error) {
+    if(error instanceof Error)
+      console.log("something went wrong while fetching data based on category",error.message);
+    return res.status(500).json({success:false,message:"Internal server error"});
+  }
+}
+
+
+
+ const deleteBlogById=async(req:Request,res:Response)=>{
+  try {
+    const {id}=req.params;
+    await BlogModel.findByIdAndDelete(id);
+
+    res.json({success:true , message:'Blog deleted successfully'})
+  } catch (error) {
+    if(error instanceof Error)
+    res.json({success:false , message:error.message})
+  }
+}
 
 
 
@@ -94,5 +126,7 @@ const getBlogById = async(req:Request,res:Response)=>{
 export const BlogController = {
   CreateBlog,
   getAllBlogs,
-  getBlogById
+  getBlogById,
+  getBlogByCategory,
+  deleteBlogById
 }
