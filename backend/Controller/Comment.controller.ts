@@ -58,7 +58,23 @@ const getCommentsOfBlogById = async(req:Request,res:Response)=>{
 }
 
 
+const deleteCommentById = async(req:Request,res:Response)=>{
+  try {
+    const {commentId} = req.params;
+
+    await CommentModel.findByIdAndDelete(commentId);
+    return res.status(200).json({success:true,message:"Comment Deleted Successfully"})
+  } catch (error) {
+    if(error instanceof Error){
+     console.log("something went wrong while deleting comment",error.message);
+    }
+    return res.status(500).json({success:false,message:"Internal server Error"});
+  }
+}
+
+
 export const CommentController = {
     commentOnBlog,
-  getCommentsOfBlogById
+  getCommentsOfBlogById,
+  deleteCommentById
 }
