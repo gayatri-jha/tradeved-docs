@@ -11,7 +11,7 @@ dotenv.config()
 const PORT = process.env.PORT || 8080;
 
 const app = express();
-app.use(cors({origin:"*"}))
+app.use(cors({origin:process.env.ORIGIN}))
 app.use(express.json());
 
 app.use("/blogs",BlogRouter);
