@@ -13,5 +13,6 @@ router.get("/",BlogController.getAllBlogs);
 router.get("/:id",BlogController.getBlogById);
 router.get("/category/:Category",BlogController.getBlogByCategory);
 router.delete("/:id",adminAuth,BlogController.deleteBlogById)
+router.patch("/update-blog/:id",upload.single("Image"),adminAuth,BlogController.UpdateBlog)
 
 export default router
