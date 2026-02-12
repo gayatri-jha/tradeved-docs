@@ -73,8 +73,43 @@ const deleteCommentById = async(req:Request,res:Response)=>{
 }
 
 
+
+
+const updateCommentById = async(req:Request,res:Response)=>{
+  try {
+
+    const {UserName,Message} = req.body;
+
+    if(!UserName||!Message){
+      return res.status(400).json({success:false,message:"All fields are required"});
+    }
+
+    const {commentId} = req.params;
+
+       const updatedComment = await CommentModel.findByIdAndUpdate(commentId,
+            {$set :{UserName,Message}},
+            { returnDocument: "after", runValidators: true } 
+          )
+
+      if (!updatedComment) {
+      return res.status(404).json({ success: false, message: "Comment not found" });
+    }
+
+       return res.status(200).json({success:true,message:"Comment Updated Successfully",comment:updatedComment})
+    
+  } catch (error) {
+    if(error instanceof Error)
+    console.log("something went wrong while updating the comment",error.message);
+  return res.status(500).json({success:false,message:"Internal Server Error"});
+  }
+}
+
+
+
+
 export const CommentController = {
     commentOnBlog,
   getCommentsOfBlogById,
-  deleteCommentById
+  deleteCommentById,
+  updateCommentById
 }
