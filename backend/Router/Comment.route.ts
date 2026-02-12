@@ -6,9 +6,8 @@ import {
 const router = express.Router();
 
 
-
-router.post("/:id/comment",CommentController.commentOnBlog)
-router.get("/:id/comment",CommentController.getCommentsOfBlogById)
+router.post("/:BlogId/comment",CommentController.commentOnBlog)
+router.get("/:BlogId/comment",CommentController.getCommentsOfBlogById)
 router.delete("/comments/:commentId",CommentController.deleteCommentById)
 router.patch("/comments/:commentId",CommentController.updateCommentById)
 

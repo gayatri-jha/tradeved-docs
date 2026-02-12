@@ -12,11 +12,12 @@ const ConnectDB = async()=>{
         await mongoose.connect(URI)
 
        const admin = await AdminModel.findOne({Email:process.env.ADMIN_EMAIL});
+
        if(!admin){
         if (!process.env.ADMIN_PASSWORD) {
           throw new Error("ADMIN_PASSWORD not set in environment");
             }
-               const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD,10);
+        const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD,10);
 
          const admin = await new AdminModel({ Email: process.env.ADMIN_EMAIL, Password: hashedPassword});
         

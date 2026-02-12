@@ -13,13 +13,14 @@ dotenv.config()
 const PORT = process.env.PORT || 8080;
 
 const app = express();
+
 app.use(cors({origin:process.env.ORIGIN}))
 app.use(express.json());
 app.use(cookieParser())
 
-app.use("/blogs",BlogRouter);
-app.use("/blogs",CommentRouter);
-app.use("/Admin",AdminRouter);
+app.use("/api/blogs",BlogRouter);
+app.use("/api/blogs",CommentRouter);
+app.use("/api/Admin",AdminRouter);
 
 
 
@@ -32,6 +33,6 @@ ConnectDB().then(()=>{
     })
 
 }).catch((err)=>{
-    console.log("something went wrong in db connection")
+    console.log("something went wrong in db connection",err.message)
 })
 

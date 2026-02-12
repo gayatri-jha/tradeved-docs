@@ -9,6 +9,7 @@ import CommentModel from "../Model/Comment.model";
 const CreateBlog = async(req:Request,res:Response)=>{
   try {
      const {Title,subTitle,Description,Category,Tags} = req.body;
+
     if([Title,subTitle,Description,Category].some((ele)=>!ele||ele.trim()=="")||!Tags || Tags.length==0){
         return res.status(400).json({success:false,message:"All fields are required"})
     }
@@ -20,7 +21,11 @@ const CreateBlog = async(req:Request,res:Response)=>{
    }
 
 
-   const cloudImage = await cloudinary.uploader.upload(image.path);
+   const cloudImage = await cloudinary.uploader.upload(image.path, {
+    folder: "blogs",
+    resource_type: "image",
+    quality: "auto",
+     });
 
    fs.unlinkSync(image.path);
 
@@ -36,8 +41,10 @@ const CreateBlog = async(req:Request,res:Response)=>{
     return res.status(200).json({success:true,message:"Blog Created Successfully",Blog});
 
   } catch (error) {
+
     if(error instanceof Error)
     console.log("something went wrong while creating the blog",error.message);
+
     return res.status(500).json({success:true,message:"Internal server error"});
   }
 }
@@ -50,6 +57,7 @@ const getAllBlogs = async(req:Request,res:Response)=>{
     const Blogs =  await BlogModel.find({});
 
  return res.status(200).json({success:true,message:"All Blog fetched successfully",Blogs});
+
   } catch (error) {
     if(error instanceof Error)
     console.log("something went wrong while fetching all the blogs",error.message)
@@ -60,15 +68,15 @@ const getAllBlogs = async(req:Request,res:Response)=>{
 
 const getBlogById = async(req:Request,res:Response)=>{
   try {
-   const {id}=req.params;
-   if(!id){
+   const {BlogId}=req.params;
+   if(!BlogId){
     return res.status(400).json({success:false,message:"Invalid Request"});
    }
 
-      const Blog =  await BlogModel.findById(id);
+      const Blog =  await BlogModel.findById(BlogId);
 
       if(!Blog){
-        return res.status(400).json({success:false,message:"Invalid Request"});
+        return res.status(400).json({success:false,message:"No Blog Found"});
       }
 
       return res.status(200).json({success:true,message:"Blog fetched successfully",Blog});
@@ -77,6 +85,7 @@ const getBlogById = async(req:Request,res:Response)=>{
   } catch (error) {
     if(error instanceof Error)
     console.log("something went wrong while get a single blog",error.message);
+
   return res.status(500).json({success:true,message:"Internal Server Error"});
   }
 }
@@ -98,6 +107,7 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
   } catch (error) {
     if(error instanceof Error)
       console.log("something went wrong while fetching data based on category",error.message);
+
     return res.status(500).json({success:false,message:"Internal server error"});
   }
 }
@@ -106,14 +116,16 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
 
  const deleteBlogById=async(req:Request,res:Response)=>{
   try {
-    const {id}=req.params;
-    await CommentModel.deleteMany({Blog:id});
-    await BlogModel.findByIdAndDelete(id);
+    const {BlogId}=req.params;
+    await CommentModel.deleteMany({Blog:BlogId});
+    await BlogModel.findByIdAndDelete(BlogId);
 
-    res.json({success:true , message:'Blog deleted successfully'})
+    return res.status(200).json({success:true , message:'Blog deleted successfully'})
+
   } catch (error) {
     if(error instanceof Error)
       console.log("something went wrong while deleting blog by id",error.message);
+
     res.json({success:false , message:"Internal server Error"})
   }
 }
@@ -123,17 +135,18 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
 
 
 
-
-export const UpdateBlog = async (req: Request, res: Response) => {
+ const UpdateBlog = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const { BlogId } = req.params;
     const { Title, subTitle, Description, Category, Tags } = req.body;
 
-    if([Title,subTitle,Description,Category].some((ele)=>!ele||ele.trim()=="")||!Tags || Tags.length==0){
-        return res.status(400).json({success:false,message:"All fields are required"})
+    if ((Title && Title.trim() === "") ||(subTitle && subTitle.trim() === "")
+       ||(Description && Description.trim() === "") || 
+       (Category && Category.trim() === "")) {
+      return res.status(400).json({success: false,message: "Fields cannot be empty"});
     }
 
-    const existingBlog = await BlogModel.findById(id);
+    const existingBlog = await BlogModel.findById(BlogId);
 
     if (!existingBlog) {
       return res.status(404).json({ success: false, message: "Blog not found"});
@@ -143,16 +156,16 @@ export const UpdateBlog = async (req: Request, res: Response) => {
 
     let imageUrl = existingBlog.Image;
 
-    // If new image uploaded
     if (req.file) {
       const image = req.file;
-
-      // Upload new image
-      const cloudImage = await cloudinary.uploader.upload(image.path);
+      const cloudImage = await cloudinary.uploader.upload(image.path, {
+       folder: "blogs",
+       resource_type: "image",
+       quality: "auto",
+        });
 
       fs.unlinkSync(image.path);
-
-      // OPTIONAL: delete old image from cloudinary
+ 
       if (existingBlog.Image) {
         const publicId = existingBlog.Image.split("/").pop()?.split(".")[0];
         if (publicId) {
@@ -164,7 +177,7 @@ export const UpdateBlog = async (req: Request, res: Response) => {
     }
 
     const updatedBlog = await BlogModel.findByIdAndUpdate(
-      id,
+      BlogId,
       {
         Title: Title ?? existingBlog.Title,
         subTitle: subTitle ?? existingBlog.subTitle,
@@ -173,14 +186,10 @@ export const UpdateBlog = async (req: Request, res: Response) => {
         Tags: Tags ?? existingBlog.Tags,
         Image: imageUrl,
       },
-      { new: true }
+       { returnDocument: "after", runValidators: true } 
     );
 
-    return res.status(200).json({
-      success: true,
-      message: "Blog updated successfully",
-      blog: updatedBlog,
-    });
+    return res.status(200).json({success: true,message: "Blog updated successfully",blog: updatedBlog});
   } catch (error) {
     if (error instanceof Error) {
       console.log("Error updating blog:", error.message);
@@ -207,5 +216,5 @@ export const BlogController = {
   getBlogById,
   getBlogByCategory,
   deleteBlogById,
-  
+  UpdateBlog
 }
