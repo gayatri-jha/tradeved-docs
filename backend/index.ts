@@ -1,7 +1,8 @@
 import express from "express"
 import dotenv from "dotenv"
 import ConnectDB from "./Config/ConnectDB";
-import BlogRouter from "./Router/Blog.route"
+import BlogRouter from "./Router/Blog.route";
+import CommentRouter from "./Router/Comment.route"
 import "./Model/Comment.model";
 import cors from "cors"
 
@@ -12,7 +13,9 @@ const PORT = process.env.PORT || 8080;
 const app = express();
 app.use(cors({origin:"*"}))
 app.use(express.json());
+
 app.use("/blogs",BlogRouter);
+app.use("/blogs",CommentRouter)
 
 
 

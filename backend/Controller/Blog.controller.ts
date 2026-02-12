@@ -1,6 +1,5 @@
 import BlogModel from "../Model/Blog.model";
 import cloudinary from "../Config/Cloudinary";
-import CommentModel from "../Model/Comment.model"
 import fs from "fs";
 import { Request,Response } from "express";
 
@@ -47,7 +46,7 @@ const CreateBlog = async(req:Request,res:Response)=>{
 
 const getAllBlogs = async(req:Request,res:Response)=>{
   try {
-    const Blogs =  await BlogModel.find({}).populate("comments");
+    const Blogs =  await BlogModel.find({});
 
  return res.status(200).json({success:true,message:"All Blog fetched successfully",Blogs});
   } catch (error) {
@@ -65,7 +64,7 @@ const getBlogById = async(req:Request,res:Response)=>{
     return res.status(400).json({success:false,message:"Invalid Request"});
    }
 
-      const Blog =  await BlogModel.findById(id).populate("comments");
+      const Blog =  await BlogModel.findById(id);
 
       if(!Blog){
         return res.status(400).json({success:false,message:"Invalid Request"});
@@ -91,7 +90,7 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
       return res.status(400).json({success:false,message:"Invalid Request"});
      }
 
-      const Blogs = await BlogModel.find({Category:Category}).select("-comments");
+      const Blogs = await BlogModel.find({Category:Category});
 
      return res.status(200).json({success:true,message:"Blogs based on category are fetched successfully",Blogs});
 
@@ -120,13 +119,11 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
 
 
 
-
-
-
 export const BlogController = {
   CreateBlog,
   getAllBlogs,
   getBlogById,
   getBlogByCategory,
-  deleteBlogById
+  deleteBlogById,
+  
 }
