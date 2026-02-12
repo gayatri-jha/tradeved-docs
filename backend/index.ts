@@ -3,6 +3,7 @@ import dotenv from "dotenv"
 import ConnectDB from "./Config/ConnectDB";
 import BlogRouter from "./Router/Blog.route";
 import CommentRouter from "./Router/Comment.route"
+import AdminRouter from "./Router/Admin.route"
 import "./Model/Comment.model";
 import cors from "cors"
 
@@ -15,7 +16,8 @@ app.use(cors({origin:process.env.ORIGIN}))
 app.use(express.json());
 
 app.use("/blogs",BlogRouter);
-app.use("/blogs",CommentRouter)
+app.use("/blogs",CommentRouter);
+app.use("/Admin",AdminRouter);
 
 
 
