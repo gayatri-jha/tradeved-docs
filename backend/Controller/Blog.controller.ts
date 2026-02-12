@@ -2,6 +2,7 @@ import BlogModel from "../Model/Blog.model";
 import cloudinary from "../Config/Cloudinary";
 import fs from "fs";
 import { Request,Response } from "express";
+import CommentModel from "../Model/Comment.model";
 
 
 
@@ -106,12 +107,14 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
  const deleteBlogById=async(req:Request,res:Response)=>{
   try {
     const {id}=req.params;
+    await CommentModel.deleteMany({Blog:id});
     await BlogModel.findByIdAndDelete(id);
 
     res.json({success:true , message:'Blog deleted successfully'})
   } catch (error) {
     if(error instanceof Error)
-    res.json({success:false , message:error.message})
+      console.log("something went wrong while deleting blog by id",error.message);
+    res.json({success:false , message:"Internal server Error"})
   }
 }
 
