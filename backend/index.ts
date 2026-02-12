@@ -6,6 +6,7 @@ import CommentRouter from "./Router/Comment.route"
 import AdminRouter from "./Router/Admin.route"
 import "./Model/Comment.model";
 import cors from "cors"
+import cookieParser from "cookie-parser";
 
 dotenv.config()
 
@@ -14,10 +15,12 @@ const PORT = process.env.PORT || 8080;
 const app = express();
 app.use(cors({origin:process.env.ORIGIN}))
 app.use(express.json());
+app.use(cookieParser())
 
 app.use("/blogs",BlogRouter);
 app.use("/blogs",CommentRouter);
 app.use("/Admin",AdminRouter);
+
 
 
 

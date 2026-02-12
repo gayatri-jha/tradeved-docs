@@ -4,12 +4,14 @@ import {
     BlogController
 }  from "../Controller/Blog.controller";
 
+import { adminAuth } from "../Middleware/Auth.middleware";
+
 const router = express.Router();
 
-router.post("/create-blog",upload.single("Image"),BlogController.CreateBlog);
+router.post("/create-blog",adminAuth,upload.single("Image"),BlogController.CreateBlog);
 router.get("/",BlogController.getAllBlogs);
 router.get("/:id",BlogController.getBlogById);
 router.get("/category/:Category",BlogController.getBlogByCategory);
-router.delete("/:id",BlogController.deleteBlogById)
+router.delete("/:id",adminAuth,BlogController.deleteBlogById)
 
 export default router

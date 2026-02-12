@@ -23,7 +23,7 @@ import bcrypt from "bcrypt"
     }
 
 
-    const token = jwt.sign(
+    const token = await  jwt.sign(
       { id: admin._id, email: admin.Email },
       process.env.JWT_SECRET!,
       { expiresIn: "1h" } 
