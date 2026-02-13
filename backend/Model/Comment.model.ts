@@ -1,20 +1,27 @@
-import mongoose , {Document, Model} from "mongoose";
+import mongoose , {Document, Model, Types} from "mongoose";
 
 interface Comment extends Document{
-    UserName : string,
-    Message :string,
+    UserName : string;
+    Message :string;
+    Blog: Types.ObjectId;
 }
 
 
 const CommentSchema = new mongoose.Schema<Comment>({
     UserName :{
         type:String,
-        required:true
+        required:true,
+        trim:true
     },
     Message : {
         type:String,
-        required:true
+        required:true,
+        trim:true
     },
+    Blog:{
+        type : mongoose.Schema.Types.ObjectId,
+        ref: "Blog"
+    }
 
 
 },{timestamps:true})

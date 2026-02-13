@@ -1,4 +1,4 @@
-import mongoose , {Document,Model, ObjectId} from "mongoose";
+import mongoose , {Document,Model} from "mongoose";
 
 interface InputBlog extends Document {
   Title: string;
@@ -7,21 +7,23 @@ interface InputBlog extends Document {
   Category: string;
   Tags : string[];
   Image: string;
- comments: mongoose.Schema.Types.ObjectId[];
 }
 
 const PostBlogSchema = new mongoose.Schema<InputBlog>({
     Title :{
         type:String,
-        required:true
+        required:true,
+        
     },
     subTitle : {
     type:String,
-    required:true
+    required:true,
+    
     },
     Description :{
         type:String,
-        required:true
+        required:true,
+        
     },
     Category:{
         type:String,
@@ -35,14 +37,9 @@ const PostBlogSchema = new mongoose.Schema<InputBlog>({
         type:String,
         required:true
     },
-    comments: [{
-             type: mongoose.Schema.Types.ObjectId, 
-             ref: 'Comment'
-         }
-    ],
-
+   
 },{timestamps:true})
 
- const Blogs :Model<InputBlog> =  mongoose.model<InputBlog>("Blog",PostBlogSchema);
+ const BlogModel:Model<InputBlog> =  mongoose.model<InputBlog>("Blog",PostBlogSchema);
 
- export default Blogs;
+ export default BlogModel;
