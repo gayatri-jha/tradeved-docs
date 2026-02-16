@@ -18,18 +18,15 @@ export default function BlogPostItemFooter(): ReactNode {
     lastUpdatedAt,
   } = metadata;
 
+  const tagsExists = tags.length > 0;
+
   // A post is truncated if it's in the "list view" and it has a truncate marker
   const truncatedPost = !isBlogPostPage && hasTruncateMarker;
 
-  const tagsExists = tags.length > 0;
+  // For list view, we may decide not to render footer at all
+  const renderListFooter = tagsExists || truncatedPost || editUrl;
 
-  const renderFooter = tagsExists || truncatedPost || editUrl;
-
-  if (!renderFooter) {
-    return null;
-  }
-
-  // BlogPost footer - details view
+  // ✅ Blog post page (details view): ALWAYS show footer + comments
   if (isBlogPostPage) {
     const canDisplayEditMetaRow = !!(editUrl || lastUpdatedAt || lastUpdatedBy);
 
@@ -47,6 +44,7 @@ export default function BlogPostItemFooter(): ReactNode {
             </div>
           </div>
         )}
+
         {canDisplayEditMetaRow && (
           <EditMetaRow
             className={clsx(
@@ -58,28 +56,33 @@ export default function BlogPostItemFooter(): ReactNode {
             lastUpdatedBy={lastUpdatedBy}
           />
         )}
-      </footer>
-    );
-  }
-  // BlogPost footer - list view
-  else {
-    return (
-      <footer className="row docusaurus-mt-lg">
-        {tagsExists && (
-          <div className={clsx('col', {'col--9': truncatedPost})}>
-            <TagsListInline tags={tags} />
-          </div>
-        )}
-        {truncatedPost && (
-          <div
-            className={clsx('col text--right', {
-              'col--3': tagsExists,
-            })}>
-            <ReadMoreLink blogPostTitle={title} to={metadata.permalink} />
-          </div>
-        )}
+
+        {/* ✅ Comments render under the blog post */}
         <Comments />
       </footer>
     );
   }
+
+  // ✅ Blog list view (cards/list): keep default behavior, NO comments here
+  if (!renderListFooter) {
+    return null;
+  }
+
+  return (
+    <footer className="row docusaurus-mt-lg">
+      {tagsExists && (
+        <div className={clsx('col', {'col--9': truncatedPost})}>
+          <TagsListInline tags={tags} />
+        </div>
+      )}
+      {truncatedPost && (
+        <div
+          className={clsx('col text--right', {
+            'col--3': tagsExists,
+          })}>
+          <ReadMoreLink blogPostTitle={title} to={metadata.permalink} />
+        </div>
+      )}
+    </footer>
+  );
 }
