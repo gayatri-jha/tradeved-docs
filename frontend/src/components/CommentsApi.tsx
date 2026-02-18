@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import styles from './CommentsApi.module.css';
 
 type Props = {blogId: string};
 
@@ -13,7 +14,8 @@ type Comment = {
 
 export default function CommentsApi({blogId}: Props) {
   const {siteConfig} = useDocusaurusContext();
-  const API_BASE = (siteConfig.customFields?.apiBaseUrl as string) ?? 'http://localhost:8000';
+  const API_BASE =
+    (siteConfig.customFields?.apiBaseUrl as string) ?? 'http://localhost:8000';
 
   const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -28,11 +30,12 @@ export default function CommentsApi({blogId}: Props) {
       setLoading(true);
       setError(null);
 
-      const res = await fetch(`${API_BASE}/api/blogs/${encodeURIComponent(blogId)}/comment`);
+      const res = await fetch(
+        `${API_BASE}/api/blogs/${encodeURIComponent(blogId)}/comment`,
+      );
       if (!res.ok) throw new Error(`Failed to load comments (${res.status})`);
 
       const data = await res.json();
-      // Your API might return {success, Comments:[...]} or an array; handle both:
       const list = (data.Comments ?? data.comments ?? data) as Comment[];
       setComments(Array.isArray(list) ? list : []);
     } catch (e: any) {
@@ -56,11 +59,17 @@ export default function CommentsApi({blogId}: Props) {
       setSubmitting(true);
       setError(null);
 
-      const res = await fetch(`${API_BASE}/api/blogs/${encodeURIComponent(blogId)}/comment`, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({UserName: UserName.trim(), Message: Message.trim()}),
-      });
+      const res = await fetch(
+        `${API_BASE}/api/blogs/${encodeURIComponent(blogId)}/comment`,
+        {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            UserName: UserName.trim(),
+            Message: Message.trim(),
+          }),
+        },
+      );
 
       if (!res.ok) throw new Error(`Failed to submit comment (${res.status})`);
 
@@ -75,64 +84,51 @@ export default function CommentsApi({blogId}: Props) {
   }
 
   return (
-    <section style={{marginTop: '2.5rem'}}>
-      <h2 style={{marginBottom: '0.75rem'}}>Comments</h2>
+    <section className={styles.wrap}>
+      <h2 className={styles.title}>Comments</h2>
 
-      <form onSubmit={submit} style={{display: 'grid', gap: 10, marginBottom: 18}}>
+      <form onSubmit={submit} className={styles.form}>
         <input
           value={UserName}
           onChange={(e) => setUserName(e.target.value)}
           placeholder="Your name"
-          style={{
-            padding: '10px 12px',
-            borderRadius: 10,
-            border: '1px solid var(--ifm-toc-border-color)',
-            background: 'var(--ifm-background-surface-color)',
-            color: 'var(--ifm-font-color-base)',
-          }}
+          className={styles.input}
         />
+
         <textarea
           value={Message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Write a comment…"
           rows={4}
-          style={{
-            padding: '10px 12px',
-            borderRadius: 10,
-            border: '1px solid var(--ifm-toc-border-color)',
-            background: 'var(--ifm-background-surface-color)',
-            color: 'var(--ifm-font-color-base)',
-          }}
+          className={styles.textarea}
         />
-        <button type="submit" disabled={submitting} className="button button--primary">
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className={`button button--primary ${styles.button}`}>
           {submitting ? 'Posting…' : 'Post comment'}
         </button>
       </form>
 
-      {error ? <div style={{marginBottom: 12, color: 'var(--ifm-color-danger)'}}>{error}</div> : null}
+      {error ? <div className={styles.alertError}>{error}</div> : null}
 
       {loading ? (
-        <div style={{opacity: 0.8}}>Loading comments…</div>
+        <div className={styles.muted}>Loading comments…</div>
       ) : comments.length === 0 ? (
-        <div style={{opacity: 0.8}}>No comments yet. Be the first!</div>
+        <div className={styles.muted}>No comments yet. Be the first!</div>
       ) : (
-        <div style={{display: 'grid', gap: 12}}>
+        <div className={styles.list}>
           {comments.map((c) => (
-            <div
-              key={c._id}
-              style={{
-                border: '1px solid var(--ifm-toc-border-color)',
-                background: 'var(--ifm-background-surface-color)',
-                borderRadius: 12,
-                padding: 12,
-              }}>
-              <div style={{display: 'flex', justifyContent: 'space-between', gap: 12}}>
-                <strong>{c.UserName}</strong>
-                <span style={{opacity: 0.7, fontSize: 13}}>
+            <div key={c._id} className={styles.item}>
+              <div className={styles.itemHeader}>
+                <div className={styles.name}>{c.UserName}</div>
+                <div className={styles.date}>
                   {new Date(c.createdAt).toLocaleString()}
-                </span>
+                </div>
               </div>
-              <div style={{marginTop: 6, whiteSpace: 'pre-wrap'}}>{c.Message}</div>
+
+              <div className={styles.message}>{c.Message}</div>
             </div>
           ))}
         </div>

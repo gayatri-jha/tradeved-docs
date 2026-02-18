@@ -7,13 +7,6 @@ const config: Config = {
   tagline: 'Streamlined learning to algo trading for retail traders',
   favicon: 'img/favicon.ico',
 
-  /**
-   * Backend base URL used by:
-   * - /blog (remote blog)
-   * - /blog/:id (remote blog details)
-   * - /blog/admin/* (admin portal: login + create)
-   * - comments (if you use same backend)
-   */
   customFields: {
     apiBaseUrl: 'http://localhost:8000',
   },
@@ -29,7 +22,12 @@ const config: Config = {
   projectName: 'TradeVed-Docs-Blogs',
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   i18n: {
     defaultLocale: 'en',
@@ -37,9 +35,8 @@ const config: Config = {
   },
 
   /**
-   * Local plugin that creates /blog and /blog/:id routes from your backend.
-   * Make sure this file exists:
-   * frontend/plugins/remote-blog/index.js
+   * ✅ Only keep your backend-powered blog routes plugin
+   * (Removed Tailwind PostCSS plugin)
    */
   plugins: [
     [
@@ -58,10 +55,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
         },
 
-        /**
-         * We disable the built-in Docusaurus blog because we are using
-         * backend-powered blog routes (/blog) from the plugin above.
-         */
+        // built-in blog disabled (you use backend-powered blog)
         blog: false,
 
         theme: {
@@ -82,7 +76,7 @@ const config: Config = {
       title: 'TradeVed',
       logo: {
         alt: 'TradeVed',
-        src: 'img/logo.svg', // make sure this exists under /static/img/
+        src: 'img/logo.svg',
       },
       items: [
         {
@@ -92,8 +86,6 @@ const config: Config = {
           label: 'Documentation',
         },
         {to: '/blog', label: 'Blog', position: 'left'},
-
-        // Admin portal inside blog section
         {to: '/blog/admin/login', label: 'Admin', position: 'right'},
       ],
     },
@@ -108,18 +100,9 @@ const config: Config = {
         {
           title: 'Community',
           items: [
-            {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
-            },
+            {label: 'Stack Overflow', href: 'https://stackoverflow.com/questions/tagged/docusaurus'},
+            {label: 'Discord', href: 'https://discordapp.com/invite/docusaurus'},
+            {label: 'X', href: 'https://x.com/docusaurus'},
           ],
         },
         {

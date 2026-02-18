@@ -1,6 +1,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
-import CommentsApi from '@site/src/components/CommentsApi.tsx';
+import CommentsApi from '@site/src/components/CommentsApi';
 
 type Blog = {
   _id: string;

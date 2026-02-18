@@ -2,19 +2,16 @@ import React, {useState} from 'react';
 import Layout from '@theme/Layout';
 import {useHistory} from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {setAdminToken} from '@site/src/components/admin/auth';
+import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import styles from './login.module.css';
 
-type LoginResponse = {
-  success?: boolean;
-  message?: string;
-  token?: string;
-  Token?: string;
-  data?: {token?: string};
-};
+const TOKEN_KEY = 'tv_admin_token';
 
 export default function AdminLogin(): React.ReactNode {
   const {siteConfig} = useDocusaurusContext();
-  const API_BASE = (siteConfig.customFields?.apiBaseUrl as string) ?? 'http://localhost:8000';
+  const API_BASE =
+    (siteConfig.customFields?.apiBaseUrl as string) ?? 'http://localhost:8000';
+
   const history = useHistory();
 
   const [Email, setEmail] = useState('');
@@ -34,16 +31,17 @@ export default function AdminLogin(): React.ReactNode {
         body: JSON.stringify({Email, Password}),
       });
 
-      const data = (await res.json().catch(() => ({}))) as LoginResponse;
+      const data = await res.json().catch(() => ({}));
 
-      if (!res.ok) {
-        throw new Error(data?.message ?? `Login failed (${res.status})`);
+      if (!res.ok) throw new Error(data?.message ?? `Login failed (${res.status})`);
+
+      const token = data?.token;
+      if (!token) throw new Error('Token not returned by backend.');
+
+      if (ExecutionEnvironment.canUseDOM) {
+        localStorage.setItem(TOKEN_KEY, token);
       }
 
-      const token = data.token ?? data.Token ?? data.data?.token;
-      if (!token) throw new Error('Token not returned by backend. Check /api/Admin/login response.');
-
-      setAdminToken(token);
       history.push('/blog/admin/new');
     } catch (err: any) {
       setError(err?.message ?? 'Login failed');
@@ -54,43 +52,53 @@ export default function AdminLogin(): React.ReactNode {
 
   return (
     <Layout title="Admin Login">
-      <main style={{padding: '2rem 0'}}>
-        <div className="container" style={{maxWidth: 520}}>
-          <h1>Admin Login</h1>
+      <main className={styles.page}>
+        <div className={styles.card}>
+          <h1 className={styles.title}>Admin Login</h1>
+          <p className={styles.subtitle}>
+            Sign in to create and publish new blog posts.
+          </p>
 
-          <form onSubmit={onSubmit} style={{display: 'grid', gap: 12}}>
-            <input
-              value={Email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email"
-              autoComplete="username"
-              style={inputStyle}
-            />
-            <input
-              value={Password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              type="password"
-              autoComplete="current-password"
-              style={inputStyle}
-            />
+          <form onSubmit={onSubmit} className={styles.form}>
+            <label className={styles.label}>
+              Email
+              <input
+                className={styles.input}
+                value={Email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="abc@tradeved.com"
+                autoComplete="username"
+              />
+            </label>
 
-            <button className="button button--primary" disabled={loading} type="submit">
+            <label className={styles.label}>
+              Password
+              <input
+                className={styles.input}
+                value={Password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                type="password"
+                autoComplete="current-password"
+              />
+            </label>
+
+            <button
+              className={`button button--primary ${styles.button}`}
+              disabled={loading}
+              type="submit">
               {loading ? 'Logging in…' : 'Login'}
             </button>
 
-            {error ? <div style={{color: 'var(--ifm-color-danger)'}}>{error}</div> : null}
+            {error ? <div className={styles.error}>{error}</div> : null}
+
+            <div className={styles.hintRow}>
+              <span>Need access? Contact an admin.</span>
+              <a href="/blog">Back to Blog</a>
+            </div>
           </form>
         </div>
       </main>
     </Layout>
   );
 }
-
-const inputStyle: React.CSSProperties = {
-  padding: '12px 12px',
-  borderRadius: 10,
-  border: '1px solid var(--ifm-toc-border-color)',
-  background: 'var(--ifm-background-surface-color)',
-  color: 'var(--ifm-font-color-base)',
-};

@@ -2,6 +2,7 @@ import React, {useEffect} from 'react';
 import Layout from '@theme/Layout';
 import {useHistory} from '@docusaurus/router';
 import {clearAdminToken} from '@site/src/components/admin/auth';
+import styles from './logout.module.css';
 
 export default function AdminLogout(): React.ReactNode {
   const history = useHistory();
@@ -13,8 +14,11 @@ export default function AdminLogout(): React.ReactNode {
 
   return (
     <Layout title="Logout">
-      <main className="container" style={{padding: '2rem 0'}}>
-        Logging out…
+      <main className={styles.page}>
+        <div className={styles.card}>
+          <h1 className={styles.title}>Logging out</h1>
+          <p className={styles.text}>Please wait…</p>
+        </div>
       </main>
     </Layout>
   );

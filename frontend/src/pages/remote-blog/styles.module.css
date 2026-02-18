@@ -6,10 +6,10 @@
 .hero {
   padding: 4.5rem 1rem 2.5rem;
   background:
-    radial-gradient(900px 500px at 50% 25%, rgba(97, 76, 255, 0.18), transparent 60%),
-    radial-gradient(700px 450px at 30% 35%, rgba(74, 222, 128, 0.10), transparent 55%),
-    radial-gradient(700px 450px at 70% 55%, rgba(56, 189, 248, 0.10), transparent 55%),
-    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.00));
+    radial-gradient(900px 500px at 50% 25%, rgba(76, 255, 157, 0.18), transparent 60%),
+    radial-gradient(700px 450px at 30% 35%, rgba(72, 211, 114, 0.1), transparent 55%),
+    radial-gradient(700px 450px at 70% 55%, rgba(69, 248, 56, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(25, 223, 41, 0.04), rgba(255,255,255,0.00));
 }
 
 .heroInner {
@@ -24,7 +24,7 @@
   justify-content: center;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid rgba(99, 102, 241, 0.35);
+  border: 1px solid rgba(99, 241, 135, 0.35);
   background: rgba(99, 102, 241, 0.10);
   color: var(--ifm-font-color-base);
   font-size: 0.9rem;
@@ -41,7 +41,7 @@
 }
 
 .gradientWord {
-  background: linear-gradient(90deg, #6d28d9, #2563eb);
+  background: linear-gradient(90deg, #0adc29, #036e35);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -74,7 +74,7 @@
 }
 
 .searchInput:focus {
-  border-color: rgba(99, 102, 241, 0.55);
+  border-color: rgba(51, 254, 129, 0.55);
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
 }
 
@@ -83,7 +83,7 @@
   border-radius: 12px;
   font-weight: 700;
   color: white;
-  background: linear-gradient(90deg, #4f46e5, #2563eb);
+  background: linear-gradient(90deg, #46e546, #25eb4d);
   cursor: pointer;
 }
 
@@ -119,7 +119,7 @@
 
 .pillActive {
   opacity: 1;
-  border-color: rgba(99, 102, 241, 0.45);
+  border-color: rgba(99, 241, 127, 0.45);
   background: rgba(99, 102, 241, 0.12);
 }
 
