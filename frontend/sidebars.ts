@@ -20,6 +20,24 @@ const sidebars: SidebarsConfig = {
         'tutorial-basics/congratulations',
       ],
     },
+    //Learning Layer
+    {
+      type: 'category',
+      label: 'Learning Layer',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'Learning Layer/Quiz'],},
+    //sample
+    {
+      type: 'category',
+      label: 'sample',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'sample/create-a-blog-post',
+      ],
+    },
 
     // tutorial-extras folder
     {
