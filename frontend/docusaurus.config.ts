@@ -59,7 +59,12 @@ const config: Config = {
         blog: false,
 
         theme: {
-          customCss: './src/css/custom.css',
+            customCss: [
+    './src/css/custom.css',
+    './src/css/uiw-mdeditor.css',
+    './src/css/uiw-markdown.css',
+  ],
+          
         },
       } satisfies Preset.Options,
     ],

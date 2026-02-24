@@ -140,3 +140,16 @@ html[data-theme='dark'] .theme-doc-sidebar-menu::-webkit-scrollbar-thumb {
 html:not([data-theme='dark']) .theme-doc-sidebar-menu::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.15);
 }
+
+/* Make markdown content responsive */
+.markdown img,
+article img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown table,
+article table {
+  display: block;
+  overflow-x: auto;
+}

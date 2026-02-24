@@ -3,7 +3,10 @@ import Layout from '@theme/Layout';
 import {useHistory} from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import BrowserOnly from '@docusaurus/BrowserOnly';
 import styles from './new.module.css';
+
+
 
 const TOKEN_KEY = 'tv_admin_token';
 
@@ -52,6 +55,7 @@ export default function AdminNewBlog(): React.ReactNode {
       const fd = new FormData();
       fd.append('Title', Title);
       fd.append('subTitle', subTitle);
+      // IMPORTANT: this is now Markdown text
       fd.append('Description', Description);
       fd.append('Category', Category);
 
@@ -161,15 +165,27 @@ export default function AdminNewBlog(): React.ReactNode {
               </label>
             </div>
 
+            {/* ✅ Markdown editor */}
             <label className={styles.label}>
-              Content / Description
-              <textarea
-                className={styles.textarea}
-                value={Description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Write your blog content here..."
-                rows={10}
-              />
+              Content / Description (Markdown)
+              <div style={{marginTop: 8}}>
+                <BrowserOnly fallback={<div>Loading editor…</div>}>
+                  {() => {
+                    // Load editor only in browser (prevents SSR issues)
+                    const MDEditor = require('@uiw/react-md-editor').default;
+
+                    return (
+                      <div data-color-mode="light">
+                        <MDEditor
+                          value={Description}
+                          onChange={(v: string) => setDescription(v ?? '')}
+                          height={420}
+                        />
+                      </div>
+                    );
+                  }}
+                </BrowserOnly>
+              </div>
             </label>
 
             <div className={styles.fileRow}>
