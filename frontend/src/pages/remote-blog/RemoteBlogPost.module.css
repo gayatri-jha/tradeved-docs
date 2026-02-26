@@ -75,13 +75,56 @@
   margin-top: 1.25rem;
   padding-top: 1.25rem;
   border-top: 1px solid rgba(120, 120, 120, 0.25);
-  white-space: pre-wrap;
-  line-height: 1.8;
+
+  /* IMPORTANT: do NOT use pre-wrap for markdown content (causes huge gaps) */
+  line-height: 1.7;
   font-size: 1.02rem;
+
+  /* Prevent long URLs from overflowing */
+  overflow-wrap: anywhere;
 }
 
 .comments {
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid rgba(120, 120, 120, 0.25);
+}
+
+/* Tighter spacing for markdown blocks */
+.content :global(p),
+.content :global(ul),
+.content :global(ol),
+.content :global(pre),
+.content :global(blockquote),
+.content :global(hr) {
+  margin: 0.75rem 0;
+}
+
+.content :global(h1),
+.content :global(h2),
+.content :global(h3) {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.content :global(li) {
+  margin: 0.25rem 0;
+}
+
+.content :global(ul),
+.content :global(ol) {
+  padding-left: 1.25rem;
+}
+
+/* Keep code formatting correct */
+.content :global(pre),
+.content :global(code) {
+  white-space: pre;
+}
+
+/* Make markdown images responsive */
+.content :global(img) {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.75rem auto;
 }

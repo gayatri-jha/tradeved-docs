@@ -3,32 +3,27 @@ import Layout from '@theme/Layout';
 import CommentsApi from '@site/src/components/CommentsApi';
 import styles from './RemoteBlogPost.module.css';
 
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import clsx from 'clsx';
+
 type Blog = {
   _id: string;
   Title: string;
   subTitle?: string;
   Description?: string;
   createdAt?: string;
-
-  // match your API shape
-  Tags?: string[] | string; // supports ["AI","Trading"] OR "AI, Trading"
+  Tags?: string[] | string;
   Category?: string;
 };
 
-type Props = {
-  blog: Blog;
-};
+type Props = { blog: Blog };
 
 function toTagArray(tags: Blog['Tags']): string[] {
   if (!tags) return [];
   const arr = Array.isArray(tags) ? tags : [tags];
-
   return arr
-    .flatMap((t) =>
-      String(t)
-        .split(',')
-        .map((x) => x.trim()),
-    )
+    .flatMap((t) => String(t).split(',').map((x) => x.trim()))
     .filter(Boolean);
 }
 
@@ -46,16 +41,11 @@ export default function RemoteBlogPost({blog}: Props): React.ReactNode {
           <header className={styles.header}>
             <h1 className={styles.title}>{blog.Title}</h1>
 
-            {blog.subTitle ? (
-              <p className={styles.subtitle}>{blog.subTitle}</p>
-            ) : null}
+            {blog.subTitle ? <p className={styles.subtitle}>{blog.subTitle}</p> : null}
 
             <div className={styles.metaRow}>
               <div className={styles.metaLeft}>
-                {blog.Category ? (
-                  <span className={styles.category}>{blog.Category}</span>
-                ) : null}
-
+                {blog.Category ? <span className={styles.category}>{blog.Category}</span> : null}
                 {createdAtText ? (
                   <time className={styles.date} dateTime={blog.createdAt}>
                     {createdAtText}
@@ -75,8 +65,11 @@ export default function RemoteBlogPost({blog}: Props): React.ReactNode {
             </div>
           </header>
 
-          <section className={styles.content}>
-            {blog.Description ?? ''}
+          {/* ✅ Render Markdown with Docusaurus markdown styling */}
+          <section className={clsx('markdown', styles.content)}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {blog.Description ?? ''}
+            </ReactMarkdown>
           </section>
 
           <section className={styles.comments}>
