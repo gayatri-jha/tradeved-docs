@@ -3,7 +3,6 @@ import cloudinary from "../Config/Cloudinary";
 import fs from "fs";
 import { Request,Response } from "express";
 import CommentModel from "../Model/Comment.model";
-import { Admin } from "./Admin.controller";
 import mongoose from "mongoose";
 
 
@@ -63,7 +62,7 @@ const CreateBlog = async(req:Request,res:Response)=>{
 
 const getAllBlogs = async(req:Request,res:Response)=>{
   try {
-    const Blogs =  await BlogModel.find({}).populate("Author","UserName Email _id");
+    const Blogs =  await BlogModel.find({}).populate("Author","UserName Email _id profilePic");
 
  return res.status(200).json({success:true,message:"All Blog fetched successfully",Blogs});
 
@@ -82,7 +81,7 @@ const getBlogById = async(req:Request,res:Response)=>{
     return res.status(400).json({success:false,message:"Invalid Request"});
    }
 
-      const Blog =  await BlogModel.findById(BlogId).populate("Author","UserName Email _id");
+      const Blog =  await BlogModel.findById(BlogId).populate("Author","UserName Email _id profilePic");
 
       if(!Blog){
         return res.status(400).json({success:false,message:"No Blog Found"});
@@ -109,7 +108,7 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
       return res.status(400).json({success:false,message:"Invalid Request"});
      }
 
-      const Blogs = await BlogModel.find({Category:Category}).populate("Author","UserName Email _id");
+      const Blogs = await BlogModel.find({Category:Category}).populate("Author","UserName Email _id profilePic");
 
      return res.status(200).json({success:true,message:"Blogs based on category are fetched successfully",Blogs});
 
