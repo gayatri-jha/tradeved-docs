@@ -4,6 +4,7 @@ export interface InputAdmin extends Document {
   Email: string;
   Password: string;
   UserName: string;
+  profilePic?:string;
   isEmailVerified: boolean;
   emailVerificationToken?: string;
   emailVerificationExpires?: Date;
@@ -24,6 +25,11 @@ const AdminSchema: Schema<InputAdmin> = new Schema<InputAdmin>({
   Password: {
     type: String,
     required: true,
+  },
+
+  profilePic:{
+    type:String,
+    default :"https://cdn-icons-png.flaticon.com/512/149/149071.png"
   },
 
   isEmailVerified: {

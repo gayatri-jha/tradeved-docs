@@ -4,6 +4,8 @@ import jwt from "jsonwebtoken"
 import bcrypt from "bcrypt"
 import crypto from "crypto";
 import sendMail from "../Utils/SendMail";
+import cloudinary from "../Config/Cloudinary";
+import fs from "fs";
 
 
 
@@ -22,7 +24,17 @@ const signupUser = async(req:Request,res:Response)=>{
             return res.status(401).json({success:false,message:"All fields are required"});
         }
 
-        
+        const file =req.file;
+        let cloudImage;
+        if(file){
+         const result = await cloudinary.uploader.upload(file.path, {
+            folder: "profile",
+            resource_type: "image",
+            quality: "auto",
+             });
+          cloudImage= result.secure_url;
+           fs.unlinkSync(file.path);
+            }
 
        const user =  await AdminModel.findOne({Email:Email})
 
@@ -63,8 +75,10 @@ const signupUser = async(req:Request,res:Response)=>{
                 Email,
                 UserName:UserName,
                 Password:hashedPassword,
+                ...(cloudImage && { profilePic: cloudImage }),
               emailVerificationToken:token,
               emailVerificationExpires:tokenExpiry
+              
           
         })
 
@@ -223,9 +237,75 @@ try {
 }
 
 
+
+
+
+const updateProfile = async (req: Request, res: Response) => {
+  try {
+    const { UserName } = req.body;
+
+    const file = req.file as Express.Multer.File | undefined;
+
+    const userId = (req as any).admin?.id;
+
+    if (!userId) {
+      return res.status(401).json({success: false,message: "Unauthorized"});
+    }
+
+    const existingUser = await AdminModel.findById(userId);
+
+    if (!existingUser) {
+      return res.status(404).json({success: false,message: "User not found"});
+    }
+
+    let profilePicUrl: string | undefined;
+
+    if (file) {
+      const result = await cloudinary.uploader.upload(file.path, {
+        folder: "profile",
+        resource_type: "image",
+        quality: "auto",
+      });
+
+      profilePicUrl = result.secure_url;
+
+    
+      fs.unlinkSync(file.path);
+    }
+
+   
+    if (UserName) {
+      existingUser.UserName = UserName;
+    }
+
+    if (profilePicUrl) {
+      existingUser.profilePic = profilePicUrl;
+    }
+
+    await existingUser.save();
+
+    return res.status(200).json({success: true,message: "Profile updated successfully",
+      user: {
+        UserName: existingUser.UserName,
+        Email: existingUser.Email,
+        profilePic: existingUser.profilePic,
+      },
+    });
+
+  } catch (error) {
+    if (error instanceof Error) {
+      console.log("something went wrong while updating profile", error.message);
+    }
+
+    return res.status(500).json({ success: false, message: "Internal server Error"});
+  }
+};
+
+
 export const Admin  = {
     signupUser,
     verifyEmail,
     loginUser,
-    logoutUser
+    logoutUser,
+    updateProfile
 }
