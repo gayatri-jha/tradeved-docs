@@ -3,15 +3,23 @@ import cloudinary from "../Config/Cloudinary";
 import fs from "fs";
 import { Request,Response } from "express";
 import CommentModel from "../Model/Comment.model";
+import { Admin } from "./Admin.controller";
+import mongoose from "mongoose";
 
 
 
 const CreateBlog = async(req:Request,res:Response)=>{
   try {
+    const AdminId=req.admin?.id;
+
      const {Title,subTitle,Description,Category,Tags} = req.body;
 
     if([Title,subTitle,Description,Category].some((ele)=>!ele||ele.trim()=="")||!Tags || Tags.length==0){
         return res.status(400).json({success:false,message:"All fields are required"})
+    }
+
+    if(!AdminId){
+      return res.status(401).json({success:false,message:"Invalid User"});
     }
  
    const image= req.file;
@@ -35,6 +43,7 @@ const CreateBlog = async(req:Request,res:Response)=>{
       Description,
       Category,
       Tags,
+      Author:new mongoose.Types.ObjectId(AdminId),
       Image:cloudImage.secure_url
    })
 
@@ -54,7 +63,7 @@ const CreateBlog = async(req:Request,res:Response)=>{
 
 const getAllBlogs = async(req:Request,res:Response)=>{
   try {
-    const Blogs =  await BlogModel.find({});
+    const Blogs =  await BlogModel.find({}).populate("Author","UserName Email _id");
 
  return res.status(200).json({success:true,message:"All Blog fetched successfully",Blogs});
 
@@ -73,7 +82,7 @@ const getBlogById = async(req:Request,res:Response)=>{
     return res.status(400).json({success:false,message:"Invalid Request"});
    }
 
-      const Blog =  await BlogModel.findById(BlogId);
+      const Blog =  await BlogModel.findById(BlogId).populate("Author","UserName Email _id");
 
       if(!Blog){
         return res.status(400).json({success:false,message:"No Blog Found"});
@@ -100,7 +109,7 @@ const getBlogByCategory = async(req:Request,res:Response)=>{
       return res.status(400).json({success:false,message:"Invalid Request"});
      }
 
-      const Blogs = await BlogModel.find({Category:Category});
+      const Blogs = await BlogModel.find({Category:Category}).populate("Author","UserName Email _id");
 
      return res.status(200).json({success:true,message:"Blogs based on category are fetched successfully",Blogs});
 
