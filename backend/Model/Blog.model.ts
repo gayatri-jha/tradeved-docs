@@ -1,4 +1,4 @@
-import mongoose , {Document,Model} from "mongoose";
+import mongoose , {Document,Model,Types,Schema} from "mongoose";
 
 interface InputBlog extends Document {
   Title: string;
@@ -7,6 +7,7 @@ interface InputBlog extends Document {
   Category: string;
   Tags : string[];
   Image: string;
+   Author: Types.ObjectId;
 }
 
 const PostBlogSchema = new mongoose.Schema<InputBlog>({
@@ -37,6 +38,11 @@ const PostBlogSchema = new mongoose.Schema<InputBlog>({
         type:String,
         required:true
     },
+     Author: {
+    type: Schema.Types.ObjectId,
+    ref: "Author",   
+    required: true
+  }
    
 },{timestamps:true})
 
