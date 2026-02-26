@@ -1,4 +1,4 @@
-import AdminModel from "../Model/Author.model";
+import AdminModel from "../Model/Admin.model";
 import { Request,Response } from "express";
 import jwt from "jsonwebtoken"
 import bcrypt from "bcrypt"

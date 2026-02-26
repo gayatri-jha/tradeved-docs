@@ -40,7 +40,7 @@ const PostBlogSchema = new mongoose.Schema<InputBlog>({
     },
      Author: {
     type: Schema.Types.ObjectId,
-    ref: "Author",   
+    ref: "Admin",   
     required: true
   }
    
