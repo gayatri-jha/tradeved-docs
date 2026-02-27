@@ -62,6 +62,42 @@ const sidebars: SidebarsConfig = {
         'Trader Transformation Cycles/Algo Trader Cycle'
       ],},
 
+      //Internal cross linking structure
+        {
+      type: 'category',
+      label: 'Internal cross linking structure',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'Internal cross linking structure/Internal cross linking structure'
+        
+      ],},
+
+      // Risk & Compliance
+
+         {
+      type: 'category',
+      label: 'Risk & Compliance',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'Risk & Compliance/Risk & Compliance'
+        
+      ],},
+
+      //FAQs
+
+               {
+      type: 'category',
+      label: 'FAQs',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'FAQs/FAQs'
+        
+      ],},
+
+
     //sample
     {
       type: 'category',
