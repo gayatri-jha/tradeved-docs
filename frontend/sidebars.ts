@@ -27,7 +27,41 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: false,
       items: [
-        'Learning Layer/Quiz'],},
+        'Learning Layer/Quiz',
+        'Learning Layer/Quiz(advance)',
+        'Learning Layer/Quest',
+        'Learning Layer/quest_Adaptive',
+        'Learning Layer/Trade_journal',
+        'Learning Layer/Paper_Trading',
+
+
+      ],},
+      // systematic layer
+       {
+      type: 'category',
+      label: 'systematic Layer',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'systematic layer/From Manual to Systematic',
+        'systematic layer/Strategy Rules Engine',
+        'systematic layer/Alert Engine',
+        'systematic layer/No-Code Algo Trading'
+      ],},
+        // Trader transformation cycles
+        {
+      type: 'category',
+      label: ' Trader Transformation Cycles',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'Trader Transformation Cycles/Trader Transformation Model',
+        'Trader Transformation Cycles/Beginner Cycle',
+        'Trader Transformation Cycles/Developing Trader Cycle',
+        'Trader Transformation Cycles/Systematic Trader Cycle',
+        'Trader Transformation Cycles/Algo Trader Cycle'
+      ],},
+
     //sample
     {
       type: 'category',
