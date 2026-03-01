@@ -17,7 +17,7 @@ const sidebars: SidebarsConfig = {
         'tutorial-basics/create-a-page',
         'tutorial-basics/markdown-features',
         'tutorial-basics/deploy-your-site',
-        'tutorial-basics/congratulations',
+        'tutorial-basics/congratulations'
       ],
     },
     //Learning Layer
@@ -32,7 +32,7 @@ const sidebars: SidebarsConfig = {
         'Learning Layer/Quest',
         'Learning Layer/quest_Adaptive',
         'Learning Layer/Trade_journal',
-        'Learning Layer/Paper_Trading',
+        'Learning Layer/Paper_Trading'
 
 
       ],},
@@ -94,6 +94,20 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'FAQs/FAQs'
+        
+      ],},
+      // Market Scanner 
+      {
+      type: 'category',
+      label: 'Strategy Layer',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'Strategy Layer/Market-Scanner',
+        'Strategy Layer/Strategy Backtesting',
+        'Strategy Layer/Strategy Visulaize'
+
+
         
       ],},
 
