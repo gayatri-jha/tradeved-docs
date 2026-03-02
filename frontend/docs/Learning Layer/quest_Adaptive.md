@@ -19,7 +19,7 @@
 
 ---
 
-## What is Quest? {#what-is-quest}
+## What is Quest?
 
 Quest is TradeVed’s **adaptive, micro-course learning system** built specifically for traders.
 Unlike traditional long-format courses, Quest is designed to:
@@ -36,7 +36,7 @@ It is about
 
 > Learn → Assess → Improve → Master
 
-# Why Most Trading Courses Fail {#why-most-trading-courses-fail}
+# Why Most Trading Courses Fail
 
 Most trading platforms offer:
 
@@ -53,7 +53,7 @@ Most trading platforms offer:
   As a result:
   Traders “finish courses” but remain confused.
 
-## The Quest Micro-Course Model {#the-quest-micro-course-model}
+## The Quest Micro-Course Model
 
 Quest is built differently.
 Instead of long lectures, Quest provides:
@@ -76,7 +76,7 @@ Instead of long lectures, Quest provides:
 - Measured
 - Reinforced
 
-## How Quest Identifies Weak Areas {#how-quest-identifies-weak-areas}
+## How Quest Identifies Weak Areas
 
 After each mini-course section:
 You complete a short assessment.
@@ -98,7 +98,7 @@ Based on your answers:
 
 And if not, it helps you improve.
 
-## Short-Form Learning Philosophy {#short-form-learning-philosophy}
+## Short-Form Learning Philosophy
 
 Quest is intentionally built around short content.
 Why?
@@ -122,7 +122,7 @@ Quest delivers
 - Completion rates
   Short + Assess > Long + Forget
 
-## Assessment & Mastery Logic {#assessment--mastery-logic}
+## Assessment & Mastery Logic
 
 Every mini-course includes
 
@@ -141,7 +141,7 @@ Every mini-course includes
 - In-progress topics
   This makes learning measurable.
 
-# Gamification & Progress Tracking {#gamification--progress-tracking}
+# Gamification & Progress Tracking
 
 Quest integrates gamification to maintain engagement.
 Possible features include:
@@ -159,7 +159,7 @@ Possible features include:
 - Continuous improvement
 - Learning becomes structured and visible.
 
-# Course Structure (Levels & Modules) {#course-structure-levels--modules}
+# Course Structure (Levels & Modules)
 
 Quest may be structured into progressive levels.
 
@@ -218,7 +218,7 @@ Build rule-based thinking before automation.
 
 Quest is the cognitive foundation of TradeVed.
 
-## Who Should Use Quest? {#who-should-use-quest}
+## Who Should Use Quest?
 
 Quest is ideal for:
 
