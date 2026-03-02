@@ -32,7 +32,7 @@ const sidebars: SidebarsConfig = {
         'Learning Layer/Quest',
         'Learning Layer/quest_Adaptive',
         'Learning Layer/Trade_journal',
-        'Learning Layer/Paper_Trading'
+        'Learning Layer/paper_Trading'
 
 
       ],},
@@ -103,9 +103,9 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: false,
       items: [
-        'Strategy Layer/Market-Scanner',
+        'Strategy Layer/Market Scanner',
         'Strategy Layer/Strategy Backtesting',
-        'Strategy Layer/Strategy Visulaize'
+        'Strategy Layer/Strategy Visualize'
 
 
         
