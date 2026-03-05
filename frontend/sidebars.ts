@@ -22,36 +22,38 @@ const sidebars: SidebarsConfig = {
     },
     //Learning Layer
     {
-      type: 'category',
-      label: 'Learning Layer',
-      collapsible: true,
-      collapsed: false,
-      items: [
-        'Learning Layer/Quiz',
-        'Learning Layer/Quiz(advance)',
-        'Learning Layer/Quest',
-        'Learning Layer/quest_Adaptive',
-        'Learning Layer/Trade_journal',
-        'Learning Layer/paper_Trading'
-
-
-      ],},
+  type: 'category',
+  label: 'Learning Layer',
+  collapsible: true,
+  collapsed: false,
+  items: [
+    'Learning Layer/Quiz',
+    'Learning Layer/Quiz-advance',
+    'Learning Layer/Quest-structure',
+    'Learning Layer/quest_Adaptive',
+    'Learning Layer/Trade_journal',
+    'Learning Layer/paper_Trading',
+  ],
+},
       // systematic layer
-       {
-      type: 'category',
-      label: 'systematic Layer',
-      collapsible: true,
-      collapsed: false,
-      items: [
-        'systematic layer/From Manual to Systematic',
-        'systematic layer/Strategy Rules Engine',
-        'systematic layer/Alert Engine',
-        'systematic layer/No-Code Algo Trading'
-      ],},
+     {
+  type: 'category',
+  label: 'Systematic Layer',
+  collapsible: true,
+  collapsed: false,
+  items: [
+    'systematic layer/From Manual to Systematic',
+    'systematic layer/Strategy Rules Engine',
+    'systematic layer/Alert Engine',
+    'systematic layer/No-Code Algo Trading',
+  ],
+},
+
+
         // Trader transformation cycles
-        {
+      {
       type: 'category',
-      label: ' Trader Transformation Cycles',
+      label: 'Trader Transformation Cycles',
       collapsible: true,
       collapsed: false,
       items: [
@@ -59,45 +61,57 @@ const sidebars: SidebarsConfig = {
         'Trader Transformation Cycles/Beginner Cycle',
         'Trader Transformation Cycles/Developing Trader Cycle',
         'Trader Transformation Cycles/Systematic Trader Cycle',
-        'Trader Transformation Cycles/Algo Trader Cycle'
-      ],},
+        'Trader Transformation Cycles/Algo Trader Cycle',
+      ],
+    },
+
+
 
       //Internal cross linking structure
-        {
+      {
       type: 'category',
-      label: 'Internal cross linking structure',
+      label: 'Internal Cross Linking Structure',
       collapsible: true,
       collapsed: false,
       items: [
-        'Internal cross linking structure/Internal cross linking structure'
-        
-      ],},
+        'Internal cross linking structure/Internal cross linking structure',
+      ],
+    },
+
+
+
 
       // Risk & Compliance
 
-         {
+      {
       type: 'category',
       label: 'Risk & Compliance',
       collapsible: true,
       collapsed: false,
       items: [
-        'Risk & Compliance/Risk & Compliance'
-        
-      ],},
+        'Risk & Compliance/Risk & Compliance',
+      ],
+    },
+
+
+
+      
 
       //FAQs
-
-               {
+{
       type: 'category',
       label: 'FAQs',
       collapsible: true,
       collapsed: false,
       items: [
-        'FAQs/FAQs'
-        
-      ],},
-      // Market Scanner 
-      {
+        'FAQs/FAQs',
+      ],
+    },
+
+
+
+
+          {
       type: 'category',
       label: 'Strategy Layer',
       collapsible: true,
@@ -105,11 +119,10 @@ const sidebars: SidebarsConfig = {
       items: [
         'Strategy Layer/Market Scanner',
         'Strategy Layer/Strategy Backtesting',
-        'Strategy Layer/Strategy Visualize'
+        'Strategy Layer/Strategy Visualize',
+      ],
+    },
 
-
-        
-      ],},
 
 
     //sample
@@ -119,7 +132,7 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: false,
       items: [
-        'sample/create-a-blog-post',
+        'sample/create-a-blog-post'
       ],
     },
 
@@ -131,7 +144,7 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       items: [
         'tutorial-extras/manage-docs-versions',
-        'tutorial-extras/translate-your-site',
+        'tutorial-extras/translate-your-site'
       ],
     },
   ],
